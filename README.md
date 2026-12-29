@@ -10,7 +10,6 @@
 | [固定参数](configs/protocol.json) | 划分数量、退化、校准、E1/E2 设置 |
 | [实验计划和结果索引](docs/experiments.md) | 运行顺序、对照、统计单位、异常与限制 |
 | [主结果](results/main/main.csv) | 5 个面板 × 7 种方法 × 4 个工作点 |
-| [E1 配对差](results/E1/contrasts.csv) · [E2 重划分](results/E2/summary.csv) | 低置信度供体与批次误报敏感性 |
 
 ## 快速验证
 
@@ -24,8 +23,6 @@ bash run.sh test
 bash run.sh scenes
 bash run.sh figures
 ~~~
-
-核心代码见 [core.py](mscrd/core.py)、[kernel.py](mscrd/kernel.py)、[batch.cpp](mscrd/batch.cpp)。程序现场编译 CPU 求解器。图表命令使用已随仓库提供的 CSV，写到 work/figures。更换输出位置可用 bash run.sh figures work/figures2。
 
 ## 从本地数据运行
 
@@ -52,10 +49,3 @@ bash run.sh check
 
 不同数据版本、硬件和浮点环境可能导致差异。切换输入或修改代码后应同时换用新的 MS_CACHE 和 MS_RUN，防止复用旧缓存。E1/E2 校验依赖原实验判决，遇到漂移应先对账。归档结果保存在 results 下，复跑不更新这些文件。
 
-## 主要观察
-
-F20 ResNet-18 的等权 Macro-F1 为 0.76945，双命中 380/720，正常批报警 10/120。F20 ViT-B/16 的原始语义 AUROC 达 0.9951，同时正常批报警 84/120。在同一有限母池上重新划分 50 次，ViT-B/16 批次误报率中位数仍为 58.33%。这些观察限制了自动报警的适用范围。
-
-![同位置替换和重划分](results/figures/explanation.png)
-
-左图由 ResNet-50 选图、ViT-B/16 评价。右图的一个点为一套重划分，菱形为原划分。未完成人工核验的低置信度图像仅按数据集现有标注分组。
