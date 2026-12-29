@@ -3,7 +3,7 @@ from .base import *
 
 def main():
     assert (A / 'paired_events.parquet').exists()
-    sf = pd.read_csv(H / 'split.csv.gz')
+    sf = pd.read_csv(J / 'split.csv.gz')
     source = np.concatenate([
         sf.query('role==@r').path.str.split('/').str[0].values
         for r in ['E', 'A']
